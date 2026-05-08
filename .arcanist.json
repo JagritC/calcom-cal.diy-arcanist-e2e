@@ -4,7 +4,7 @@
     "runner": "docker",
     "entry": {
       "type": "compose",
-      "files": ["docker-compose.yml"],
+      "files": ["docker-compose.arcanist.yml"],
       "service": "calcom"
     },
     "url": {
@@ -27,12 +27,17 @@
       "DATABASE_DIRECT_URL": "postgresql://unicorn_user:magical_password@database/calendso",
       "NEXT_PUBLIC_WEBAPP_URL": "http://localhost:3000",
       "NEXT_PUBLIC_API_V2_URL": "http://localhost:3000/api/v2",
+      "NEXTAUTH_URL": "http://localhost:3000/api/auth",
+      "WEB_APP_URL": "http://localhost:3000",
+      "REDIS_URL": "redis://redis:6379",
       "NEXT_PUBLIC_LICENSE_CONSENT": "agree",
       "NEXT_PUBLIC_WEBSITE_TERMS_URL": "http://localhost:3000/terms",
       "NEXT_PUBLIC_WEBSITE_PRIVACY_POLICY_URL": "http://localhost:3000/privacy",
       "NEXT_PUBLIC_SINGLE_ORG_SLUG": "",
       "ORGANIZATIONS_ENABLED": "false",
       "CALCOM_TELEMETRY_DISABLED": "1",
+      "NEXT_PUBLIC_IS_E2E": "1",
+      "IS_E2E": "true",
       "NEXTAUTH_SECRET": "1221ec848a4478b7167698f16f4f660530a1fbfed5b605eefc732ee9cc59f5e6",
       "CALENDSO_ENCRYPTION_KEY": "7a3b0f47e693d71045293ea91ddc13dcb79aea6afa0b721e64e498698e99a6aa",
       "CSP_POLICY": ""

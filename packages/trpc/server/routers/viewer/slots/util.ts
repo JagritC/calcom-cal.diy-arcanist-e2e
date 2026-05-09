@@ -569,7 +569,10 @@ export class AvailableSlotsService {
 
             const selectedDuration = (duration || eventType.length) ?? 0;
 
-            const { title: durationTitle, source: durationSource } = LimitSources.eventDurationLimit({ limit, unit });
+            const { title: durationTitle, source: durationSource } = LimitSources.eventDurationLimit({
+              limit,
+              unit,
+            });
 
             if (selectedDuration > limit) {
               limitManager.addBusyTime({
@@ -1346,12 +1349,10 @@ export class AvailableSlotsService {
             });
           } catch (error) {
             if (error instanceof BookingDateInPastError) {
-              throw new TRPCError({
-                code: "BAD_REQUEST",
-                message: error.message,
-              });
+              isOutOfBounds = true;
+            } else {
+              throw error;
             }
-            throw error;
           }
 
           if (isFutureLimitViolationForTheSlot) {

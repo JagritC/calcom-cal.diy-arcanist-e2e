@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { createRequire, Module } from "node:module";
 import logger from "@calcom/lib/logger";
 import type { PrismaClient } from "@calcom/prisma";
 import * as selects from "@calcom/prisma/selects";
 import type { DMMF } from "@prisma/client/runtime/client";
 import { getDMMF } from "@prisma/internals";
+import { createPrismock } from "prismock/build/main/lib/client";
 import { beforeEach, vi } from "vitest";
 
 vi.stubEnv("DATABASE_URL", "postgresql://user:password@localhost:5432/testdb");
@@ -71,19 +71,8 @@ const prismaMockProxy = new Proxy(proxyTarget, {
 });
 
 vi.mock("@calcom/prisma", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@calcom/prisma")>();
-  const prismaClient = await vi.importActual<typeof import("@calcom/prisma/client")>("@calcom/prisma/client");
-  const require = createRequire(import.meta.url);
-  const prismaClientPath = require.resolve("@prisma/client");
-  const prismaClientModule = new Module(prismaClientPath);
-
-  prismaClientModule.filename = prismaClientPath;
-  prismaClientModule.loaded = true;
-  prismaClientModule.exports = prismaClient;
-  require.cache[prismaClientPath] = prismaClientModule;
-
-  const { createPrismock } = await import("prismock/build/main/lib/client");
-  const { Prisma } = prismaClient;
+  const original = await importOriginal<typeof import("@calcom/prisma/client")>();
+  const { Prisma } = original;
 
   const schemaContent = readFileSync("packages/prisma/schema.prisma", "utf-8");
   const dmmf = await getDMMF({ datamodel: schemaContent });

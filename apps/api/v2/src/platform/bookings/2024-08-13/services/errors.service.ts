@@ -1,7 +1,5 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
-import { Logger } from "@nestjs/common";
-
-import { CreateBookingInput } from "@calcom/platform-types";
+import type { CreateBookingInput } from "@calcom/platform-types";
+import { BadRequestException, Injectable, Logger, NotFoundException } from "@nestjs/common";
 
 @Injectable()
 export class ErrorsBookingsService_2024_08_13 {
@@ -44,8 +42,8 @@ export class ErrorsBookingsService_2024_08_13 {
         throw new BadRequestException(
           `The event type can't be booked at the "start" time provided. This could be because it's too soon (violating the minimum booking notice) or too far in the future (outside the event's scheduling window). Try fetching available slots first using the GET /v2/slots endpoint and then make a booking with "start" time equal to one of the available slots.`
         );
-      } else if (error.message === "Attempting to book a meeting in the past.") {
-        throw new BadRequestException("Attempting to book a meeting in the past.");
+      } else if (error.message === "This time has already passed. Please choose another available time.") {
+        throw new BadRequestException("This time has already passed. Please choose another available time.");
       } else if (error.message === "hosts_unavailable_for_booking") {
         throw new BadRequestException(hostsUnavaile);
       } else if (error.message === "booker_limit_exceeded_error") {
